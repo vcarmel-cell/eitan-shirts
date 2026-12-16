@@ -170,14 +170,16 @@ const COLORS = [
   { id: "mocha", name: "מוקה",  hex: "#6b4b3a" }
 ];
 const BASE_COLORS = ["black", "white", "navy", "gray"];
-const SIZES = ["S", "M", "L", "XL", "XXL", "3XL"];
+const KID_SIZES = ["6", "8", "10", "12", "14", "16", "18"];
+const ADULT_SIZES = ["S", "M", "L", "XL", "XXL", "3XL"];
+const SIZES = [...KID_SIZES, ...ADULT_SIZES];
 const PRODUCTS = [
   {
     id: "hoodie", name: "קפוצ'ון", price: 65,
     desc: "בגב: \"תמיד לחזור הביתה · קיבוץ ניצנים\", בעיצוב בוגרי השנה.",
     models: [
       { id: "regular", name: "רגיל", colors: [...BASE_COLORS, "beige", "mocha"] },
-      { id: "zip", name: "עם רוכסן" }
+      { id: "zip", name: "עם רוכסן", kids: false }
     ],
     images: [
       { model: "regular", color: "black", src: "images/hoodie-black.jpg", view: "גב" },
@@ -204,6 +206,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const colorBy = id => COLORS.find(c => c.id === id);
 const modelColors = (p, modelId) => p.models.find(m => m.id === modelId).colors || BASE_COLORS;
+const hasKids = (p, modelId) => p.models.find(m => m.id === modelId).kids !== false;
 const allColors = p => COLORS.filter(c => p.models.some(m => modelColors(p, m.id).includes(c.id)));
 const shekel = n => `${n} ₪`;
 
@@ -212,6 +215,17 @@ function radios(group, legend, opts, checkedId, cls = "") {
   return `<fieldset class="pick ${cls}"><legend>${legend}</legend><div class="chips">${opts.map(o =>
     `<label class="chip"${o.off ? " hidden" : ""}><input type="radio" name="${group}" value="${esc(o.id)}"${o.id === checkedId ? " checked" : ""}${o.off ? " disabled" : ""}>${o.hex ? `<i style="background:${o.hex}"></i>` : ""}<span>${esc(o.name)}</span></label>`
   ).join("")}</div></fieldset>`;
+}
+
+function sizeRadios(p) {
+  const kids = hasKids(p, p.models[0].id);
+  const row = (label, sizes, cls, off) => `<div class="size-row ${cls}"${off ? " hidden" : ""}><span class="size-lbl">${label}</span><div class="chips">${sizes.map(s =>
+    `<label class="chip"><input type="radio" name="${p.id}-size" value="${s}"${off ? " disabled" : ""}><span>${s}</span></label>`).join("")}</div></div>`;
+  return `<fieldset class="pick pick-size"><legend>מידה</legend>
+    ${row("ילדים", KID_SIZES, "kid-row", !kids)}
+    ${row("מבוגרים", ADULT_SIZES, "adult-row", false)}
+    <p class="size-note" id="${p.id}-size-note"${kids ? " hidden" : ""}>בדגם עם רוכסן יש מידות מבוגרים בלבד.</p>
+  </fieldset>`;
 }
 
 function pickImage(p, model, color) {
@@ -235,7 +249,7 @@ function renderProducts() {
         <p class="desc">${esc(p.desc)}</p>
         ${radios(`${p.id}-model`, "דגם", p.models, p.models[0].id)}
         ${radios(`${p.id}-color`, "צבע", allColors(p).map(c => ({ ...c, off: !modelColors(p, p.models[0].id).includes(c.id) })), p.defaultColor, "pick-color")}
-        ${radios(`${p.id}-size`, "מידה", SIZES.map(s => ({ id: s, name: s })), null, "pick-size")}
+        ${sizeRadios(p)}
         <p class="err" id="${p.id}-err" aria-live="polite"></p>
         <div class="add-row">
           <div class="qty" role="group" aria-label="כמות">
@@ -264,6 +278,10 @@ list.addEventListener("change", e => {
       r.disabled = off; r.closest(".chip").hidden = off;
       if (off && r.checked) item.querySelector(`input[name="${p.id}-color"][value="${p.defaultColor}"]`).checked = true;
     });
+    const kids = hasKids(p, model);
+    item.querySelector(".kid-row").hidden = !kids;
+    item.querySelectorAll(".kid-row input").forEach(r => { r.disabled = !kids; if (!kids) r.checked = false; });
+    $(`${p.id}-size-note`).hidden = kids;
     const color = item.querySelector(`input[name="${p.id}-color"]:checked`).value;
     const { img: im, exact } = pickImage(p, model, color);
     const img = item.querySelector(".media img");

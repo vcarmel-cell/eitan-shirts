@@ -209,6 +209,11 @@ img { display: block; max-width: 100%; }
 .chip:has(input:focus-visible) { outline: 3px solid var(--sea); outline-offset: 3px; }
 .pick-size .chip { min-width: 3.25rem; }
 .chip[hidden] { display: none; }
+.size-row { display: grid; gap: .3rem; }
+.size-row + .size-row { margin-top: .75rem; }
+.size-row[hidden], .size-note[hidden] { display: none; }
+.size-lbl { font-size: .95rem; font-weight: 700; color: var(--sand-ink); }
+.size-note { margin: .5rem 0 0; font-size: .95rem; color: var(--sand-ink); font-weight: 600; }
 .err { color: #8f1d12; font-weight: 700; font-size: 1rem; min-height: 0; margin: 0 0 .5rem; }
 .err:empty { display: none; }
 .add-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .25rem; }

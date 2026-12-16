@@ -77,7 +77,9 @@ import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gsta
 import { getFirestore, doc, getDoc, setDoc, collection, query, orderBy, onSnapshot, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
-const SIZES = ["S", "M", "L", "XL", "XXL", "3XL"];
+const SIZES = ["6", "8", "10", "12", "14", "16", "18", "S", "M", "L", "XL", "XXL", "3XL"];
+/* only sizes that were actually ordered get a column */
+const usedSizes = rows => SIZES.filter(s => rows.some(r => r.sizes[s]));
 const STATUS = { new: "חדשה", paid: "שולמה", delivered: "נמסרה" };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -131,10 +133,11 @@ function render() {
   $("s-paid").textContent = `${sum("total", o => o.status !== "new")} ₪`;
 
   const rows = summaryRows();
-  const colTotals = SIZES.map(s => rows.reduce((a, r) => a + r.sizes[s], 0));
+  const SZ = usedSizes(rows);
+  const colTotals = SZ.map(s => rows.reduce((a, r) => a + r.sizes[s], 0));
   $("summary").innerHTML = rows.length ? `
-    <thead><tr><th>פריט</th><th>צבע</th>${SIZES.map(s => `<th class="n">${s}</th>`).join("")}<th class="n">סה"כ</th></tr></thead>
-    <tbody>${rows.map(r => `<tr><td>${esc(r.item)}</td><td>${esc(r.color)}</td>${SIZES.map(s => `<td class="n">${r.sizes[s] || ""}</td>`).join("")}<td class="n"><strong>${r.total}</strong></td></tr>`).join("")}
+    <thead><tr><th>פריט</th><th>צבע</th>${SZ.map(s => `<th class="n">${s}</th>`).join("")}<th class="n">סה"כ</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td>${esc(r.item)}</td><td>${esc(r.color)}</td>${SZ.map(s => `<td class="n">${r.sizes[s] || ""}</td>`).join("")}<td class="n"><strong>${r.total}</strong></td></tr>`).join("")}
     <tr class="sum"><td colspan="2">סה"כ</td>${colTotals.map(n => `<td class="n">${n || ""}</td>`).join("")}<td class="n">${colTotals.reduce((a, b) => a + b, 0)}</td></tr></tbody>`
     : `<tbody><tr><td class="muted">אין עדיין הזמנות.</td></tr></tbody>`;
 
@@ -175,8 +178,9 @@ $("csv-orders").addEventListener("click", () => {
   download("eitan-orders.csv", rows);
 });
 $("csv-summary").addEventListener("click", () => {
-  const rows = [["פריט", "צבע", ...SIZES, "סה\"כ"]];
-  for (const r of summaryRows()) rows.push([r.item, r.color, ...SIZES.map(s => r.sizes[s]), r.total]);
+  const sr = summaryRows(), SZ = usedSizes(sr);
+  const rows = [["פריט", "צבע", ...SZ, "סה\"כ"]];
+  for (const r of sr) rows.push([r.item, r.color, ...SZ.map(s => r.sizes[s]), r.total]);
   download("eitan-summary.csv", rows);
 });
 </script>
