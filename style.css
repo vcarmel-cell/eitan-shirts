@@ -208,6 +208,7 @@ img { display: block; max-width: 100%; }
 .chip:has(input:checked) i { border-color: var(--lily); }
 .chip:has(input:focus-visible) { outline: 3px solid var(--sea); outline-offset: 3px; }
 .pick-size .chip { min-width: 3.25rem; }
+.chip[hidden] { display: none; }
 .err { color: #8f1d12; font-weight: 700; font-size: 1rem; min-height: 0; margin: 0 0 .5rem; }
 .err:empty { display: none; }
 .add-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .25rem; }
