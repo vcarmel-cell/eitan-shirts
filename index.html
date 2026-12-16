@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קבוצת איתן · חולצות וקפוצ'ונים בעיצוב בוגרי שנת המצווה</title>
+<meta name="description" content="חולצות וקפוצ'ונים בעיצוב בוגרי שנת המצווה בניצנים. חלק מהתמורה נתרם לבית החולים לילדים בתל השומר.">
+<meta property="og:title" content="קבוצת איתן · חולצות וקפוצ'ונים">
+<meta property="og:description" content="בעיצוב בוגרי שנת המצווה. מתרימים יחד לילדי תל השומר.">
+<meta name="theme-color" content="#0f4a78">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/karantina-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#items">דלג לפריטים</a>
+
+<header class="hero">
+  <div class="sea" aria-hidden="true">
+    <svg class="swell" viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path d="M0 34 C 120 22 240 46 360 34 S 600 22 720 34 960 46 1080 34 1200 30 V60 H0Z" fill="#165a8e"/>
+    </svg>
+  </div>
+  <svg class="dunes" viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden="true">
+    <path class="ridge r1" d="M0 90 C 180 40 330 30 520 70 S 860 150 1020 96 1200 60 1200 60 V360 H0Z"/>
+    <path class="ridge r2" d="M0 170 C 220 120 400 150 560 190 S 900 230 1200 150 V360 H0Z"/>
+    <g class="ripples">
+      <path d="M60 240 C 220 222 380 248 540 236 S 860 214 1140 232"/>
+      <path d="M40 272 C 240 254 420 282 600 268 S 900 248 1160 266"/>
+      <path d="M80 304 C 260 288 440 314 620 300 S 920 282 1180 298"/>
+      <path d="M20 336 C 220 322 420 346 620 334 S 940 318 1200 332"/>
+    </g>
+  </svg>
+
+  <div class="hero-copy">
+    <p class="place">ניצנים · סיום שנת המצווה</p>
+    <h1>קבוצת איתן</h1>
+    <p class="lede">חולצות וקפוצ'ונים בעיצוב בוגרי השנה. כל הזמנה מצטרפת לתרומה שהילדים יביאו בעצמם לבית החולים לילדים בתל השומר.</p>
+    <a class="btn btn-primary" href="#items">להזמנת פריטים
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <section class="letter" aria-labelledby="letter-h">
+    <div class="paper">
+      <h2 id="letter-h">קהילה יקרה,</h2>
+      <p>קבוצת איתן מסיימת את שנת המצווה באירוע חגיגי בשבת הקרובה – יום קהילתי של ספורט, כיבוד ואיסוף תרומות לבית החולים לילדים בתל השומר, כמתנת סיום ערכית של השכבה.</p>
+      <p>בטופס זה תוכלו לרכוש חולצה או קפוצ'ון בעיצובם של בוגרי השנה, ולקחת חלק בתרומה שילדינו יעבירו בעצמם לבית החולים.</p>
+    </div>
+  </section>
+
+  <section class="story" aria-labelledby="story-h">
+    <div class="story-inner">
+      <h2 id="story-h">הסיפור של <span>"קבוצת איתן"</span></h2>
+      <div class="story-text">
+        <p>שנת המצווה יצאה לדרך ב־2025, כשהילדים בחרו פה אחד בשם "קבוצת איתן" – מתוך תקווה ותפילה לחזרתו של איתן הורן ושל כל החטופים הביתה. כהורים, התמלאנו גאווה על הבחירה הזו ועל הדרך הערכית שבה בחרו להתמודד עם אירועי התקופה.</p>
+        <p>עם חזרתם של איתן והחטופים, ולקראת סיום השנה, עיצבו הילדים קפוצ'ונים וחולצות הנושאים מסר חדש ומלא תקווה של חזרה הביתה:</p>
+        <ul class="words" aria-label="המסר">
+          <li>בית</li><li>ביטחון</li><li>שייכות</li><li>יציבות</li>
+        </ul>
+        <p class="here">כאן, בניצנים.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="items" id="items" aria-labelledby="items-h" tabindex="-1">
+    <h2 id="items-h">הפריטים</h2>
+    <p class="items-sub">בעיצוב בוגרי השנה. לכל פריט בחרו דגם, צבע ומידה, הוסיפו להזמנה, ובסוף שלחו את ההזמנה.</p>
+    <div class="item-list" id="item-list"></div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-h" tabindex="-1">
+    <div class="order-inner">
+      <h2 id="order-h">ההזמנה שלי</h2>
+
+      <div id="order-body">
+        <p class="cart-empty" id="cart-empty">עדיין לא הוספתם פריטים. <a href="#items">לבחירת פריטים</a></p>
+        <ul class="cart" id="cart" aria-live="polite"></ul>
+        <p class="cart-total" id="cart-total" hidden></p>
+
+        <form class="details" id="order-form" novalidate>
+          <div class="field">
+            <label for="f-name">שם מלא</label>
+            <input id="f-name" name="name" autocomplete="name" required maxlength="80">
+            <p class="err" id="e-name"></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">טלפון</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required maxlength="15" placeholder="050-0000000">
+            <p class="err" id="e-phone"></p>
+          </div>
+          <div class="field field-wide">
+            <label for="f-notes">הערות <span>(לא חובה)</span></label>
+            <textarea id="f-notes" name="notes" rows="3" maxlength="500"></textarea>
+          </div>
+          <p class="pay-note">ההזמנה אינה כוללת תשלום. פרטי התשלום יישלחו בהמשך.</p>
+          <p class="err form-err" id="e-form" role="alert"></p>
+          <button class="btn btn-primary btn-send" type="submit" id="send">שליחת ההזמנה</button>
+        </form>
+      </div>
+
+      <div class="done" id="done" hidden tabindex="-1">
+        <h3>ההזמנה התקבלה, תודה!</h3>
+        <p id="done-text"></p>
+        <ul class="cart cart-done" id="done-list"></ul>
+        <p class="pay-note">פרטי התשלום יישלחו בהמשך.</p>
+        <button class="btn btn-light" type="button" id="again">הזמנה נוספת</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <h2 id="close-h">נתראה בשבת</h2>
+    <p>נשמח לראות את כולכם לוקחים חלק, מתחדשים בפריטים שעיצבו הילדים, ותורמים יחד איתנו למען ילדי תל השומר!</p>
+    <a class="btn btn-light" href="#items">חזרה לפריטים</a>
+  </section>
+
+</main>
+
+<a class="cart-bar" id="cart-bar" href="#order" hidden>
+  <span id="cart-bar-text"></span>
+  <strong>לסיום ההזמנה</strong>
+</a>
+
+<footer class="foot">
+  <nav aria-label="מידע משפטי">
+    <a href="accessibility.html">הצהרת נגישות</a>
+    <a href="privacy.html">מדיניות פרטיות</a>
+    <a href="terms.html">תנאי שימוש</a>
+  </nav>
+  <p>קבוצת איתן · ניצנים</p>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+/* ===== עריכת המוצרים =====
+   images: צילומים לפי דגם+צבע. אם אין צילום מדויק, מוצג צילום באותו צבע (דגם אחר) או שהצילום הנוכחי נשאר. */
+const COLORS = [
+  { id: "black", name: "שחור",  hex: "#1b1b1d" },
+  { id: "white", name: "לבן",   hex: "#ffffff" },
+  { id: "navy",  name: "נייבי", hex: "#1f2c4a" },
+  { id: "gray",  name: "אפור",  hex: "#8d9096" }
+];
+const SIZES = ["S", "M", "L", "XL", "XXL", "3XL"];
+const PRODUCTS = [
+  {
+    id: "hoodie", name: "קפוצ'ון", price: 65,
+    desc: "בגב: \"תמיד לחזור הביתה · קיבוץ ניצנים\", בעיצוב בוגרי השנה.",
+    models: [{ id: "regular", name: "רגיל" }, { id: "zip", name: "עם רוכסן" }],
+    images: [
+      { model: "regular", color: "black", src: "images/hoodie-black.jpg", view: "גב" },
+      { model: "regular", color: "navy",  src: "images/hoodie-navy.jpg",  view: "גב" },
+      { model: "zip",     color: "navy",  src: "images/zip-navy.jpg",     view: "חזית" },
+      { model: "zip",     color: "gray",  src: "images/zip-gray.jpg",     view: "חזית" }
+    ],
+    defaultColor: "black"
+  },
+  {
+    id: "tee", name: "חולצה קצרה", price: 39,
+    desc: "בגב: \"תמיד לחזור הביתה · קיבוץ ניצנים\", בעיצוב בוגרי השנה.",
+    models: [{ id: "cotton", name: "כותנה" }, { id: "dryfit", name: "דרייפיט" }],
+    images: [
+      { model: "cotton", color: "white", src: "images/tee-white.jpg", view: "גב" }
+    ],
+    defaultColor: "white"
+  }
+];
+const MAX_QTY = 20;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const colorBy = id => COLORS.find(c => c.id === id);
+const shekel = n => `${n} ₪`;
+
+/* ---------- product cards ---------- */
+function radios(group, legend, opts, checkedId, cls = "") {
+  return `<fieldset class="pick ${cls}"><legend>${legend}</legend><div class="chips">${opts.map(o =>
+    `<label class="chip"><input type="radio" name="${group}" value="${esc(o.id)}"${o.id === checkedId ? " checked" : ""}>${o.hex ? `<i style="background:${o.hex}"></i>` : ""}<span>${esc(o.name)}</span></label>`
+  ).join("")}</div></fieldset>`;
+}
+
+function pickImage(p, model, color) {
+  const exact = p.images.find(i => i.model === model && i.color === color);
+  if (exact) return { img: exact, exact: true };
+  return { img: p.images.find(i => i.color === color), exact: false };
+}
+
+function renderProducts() {
+  $("item-list").innerHTML = PRODUCTS.map(p => {
+    const im = pickImage(p, p.models[0].id, p.defaultColor).img;
+    return `<article class="item" id="p-${p.id}" data-id="${p.id}">
+      <figure class="media">
+        <img src="${im.src}" alt="${esc(p.name)}, ${esc(colorBy(im.color).name)}, ${im.view}" loading="lazy" decoding="async">
+        <figcaption class="media-cap">בתמונה: ${im.view}, ${esc(colorBy(im.color).name)}</figcaption>
+      </figure>
+      <div class="info">
+        <h3>${esc(p.name)}</h3>
+        <p class="price">${shekel(p.price)}</p>
+        <p class="price-note">מחיר זהה לשני הדגמים</p>
+        <p class="desc">${esc(p.desc)}</p>
+        ${radios(`${p.id}-model`, "דגם", p.models, p.models[0].id)}
+        ${radios(`${p.id}-color`, "צבע", COLORS, p.defaultColor, "pick-color")}
+        ${radios(`${p.id}-size`, "מידה", SIZES.map(s => ({ id: s, name: s })), null, "pick-size")}
+        <p class="err" id="${p.id}-err" aria-live="polite"></p>
+        <div class="add-row">
+          <div class="qty" role="group" aria-label="כמות">
+            <button type="button" class="qty-b" data-d="1" aria-label="הוספת יחידה">+</button>
+            <output id="${p.id}-qty" aria-live="polite">1</output>
+            <button type="button" class="qty-b" data-d="-1" aria-label="הפחתת יחידה">−</button>
+          </div>
+          <button type="button" class="btn btn-primary add">הוספה להזמנה</button>
+        </div>
+        <p class="added" id="${p.id}-added" aria-live="polite"></p>
+      </div>
+    </article>`;
+  }).join("");
+}
+renderProducts();
+
+const list = $("item-list");
+list.addEventListener("change", e => {
+  const item = e.target.closest(".item"); if (!item) return;
+  const p = PRODUCTS.find(x => x.id === item.dataset.id);
+  if (e.target.name === `${p.id}-color` || e.target.name === `${p.id}-model`) {
+    const model = item.querySelector(`input[name="${p.id}-model"]:checked`).value;
+    const color = item.querySelector(`input[name="${p.id}-color"]:checked`).value;
+    const { img: im, exact } = pickImage(p, model, color);
+    const img = item.querySelector(".media img");
+    const cap = item.querySelector(".media-cap");
+    const mName = p.models.find(m => m.id === model).name;
+    const cName = colorBy(color).name;
+    if (im) { img.src = im.src; img.alt = `${p.name}, ${cName}, ${im.view}`; }
+    const back = im && im.view === "חזית" ? " · ההדפס בגב" : "";
+    cap.textContent = exact ? `בתמונה: ${im.view}, ${cName}${back}`
+      : im ? `בתמונה: ${cName}. בדגם ${mName} ההדפס זהה.`
+      : `אין עדיין צילום ב${cName}. ההדפס זהה.`;
+  }
+  if (e.target.name === `${p.id}-size`) $(`${p.id}-err`).textContent = "";
+});
+list.addEventListener("click", e => {
+  const item = e.target.closest(".item"); if (!item) return;
+  const p = PRODUCTS.find(x => x.id === item.dataset.id);
+  const out = $(`${p.id}-qty`);
+  const qb = e.target.closest(".qty-b");
+  if (qb) { out.textContent = Math.min(MAX_QTY, Math.max(1, +out.textContent + +qb.dataset.d)); return; }
+  if (!e.target.closest(".add")) return;
+  const val = n => item.querySelector(`input[name="${p.id}-${n}"]:checked`)?.value;
+  const size = val("size");
+  if (!size) {
+    $(`${p.id}-err`).textContent = "בחרו מידה";
+    item.querySelector(`input[name="${p.id}-size"]`).focus();
+    return;
+  }
+  const line = { product: p.id, model: val("model"), color: val("color"), size, qty: +out.textContent };
+  addLine(line);
+  const m = p.models.find(x => x.id === line.model).name;
+  $(`${p.id}-added`).innerHTML = `נוסף: ${esc(p.name)} ${esc(m)}, ${esc(colorBy(line.color).name)}, ${esc(size)} × ${line.qty}. <a href="#order">לסיכום ההזמנה</a>`;
+  item.querySelectorAll(`input[name="${p.id}-size"]`).forEach(r => r.checked = false);
+  out.textContent = 1;
+});
+
+/* ---------- cart ---------- */
+let cart = [];
+try { cart = JSON.parse(sessionStorage.getItem("eitan-cart") || "[]"); } catch { cart = []; }
+const save = () => sessionStorage.setItem("eitan-cart", JSON.stringify(cart));
+const key = l => [l.product, l.model, l.color, l.size].join("|");
+
+function addLine(line) {
+  const hit = cart.find(l => key(l) === key(line));
+  if (hit) hit.qty = Math.min(MAX_QTY, hit.qty + line.qty); else cart.push(line);
+  save(); renderCart();
+}
+function describe(l) {
+  const p = PRODUCTS.find(x => x.id === l.product);
+  return {
+    p, title: `${p.name} ${p.models.find(m => m.id === l.model).name}`,
+    sub: `${colorBy(l.color).name} · מידה ${l.size}`,
+    sum: p.price * l.qty
+  };
+}
+const totals = () => cart.reduce((a, l) => ({ n: a.n + l.qty, s: a.s + describe(l).sum }), { n: 0, s: 0 });
+
+function lineHTML(l, i, editable) {
+  const d = describe(l);
+  return `<li class="line">
+    <div class="line-main"><strong>${esc(d.title)}</strong><span>${esc(d.sub)}</span></div>
+    <span class="line-q">× ${l.qty}</span>
+    <span class="line-s">${shekel(d.sum)}</span>
+    ${editable ? `<button type="button" class="line-x" data-i="${i}" aria-label="הסרת ${esc(d.title)}, ${esc(d.sub)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` : ""}
+  </li>`;
+}
+function renderCart() {
+  const t = totals();
+  $("cart").innerHTML = cart.map((l, i) => lineHTML(l, i, true)).join("");
+  $("cart-empty").hidden = cart.length > 0;
+  $("cart-total").hidden = !cart.length;
+  $("cart-total").innerHTML = `<span>סה"כ ${t.n} ${t.n === 1 ? "פריט" : "פריטים"}</span><strong>${shekel(t.s)}</strong>`;
+  $("cart-bar-text").textContent = `${t.n} ${t.n === 1 ? "פריט" : "פריטים"} · ${shekel(t.s)}`;
+  updateBar();
+}
+$("cart").addEventListener("click", e => {
+  const b = e.target.closest(".line-x"); if (!b) return;
+  cart.splice(+b.dataset.i, 1); save(); renderCart();
+  $("order-h").focus?.();
+});
+
+/* sticky bar on phones: shows while the order section is off-screen */
+let orderVisible = false;
+function updateBar() {
+  const hide = !cart.length || orderVisible || !$("done").hidden;
+  $("cart-bar").hidden = hide;
+  document.body.classList.toggle("has-bar", !hide);
+}
+new IntersectionObserver(([en]) => { orderVisible = en.isIntersecting; updateBar(); }, { threshold: 0.05 }).observe($("order"));
+
+renderCart();
+
+/* ---------- submit ---------- */
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const authReady = signInAnonymously(auth).catch(() => null);
+
+const setErr = (id, msg) => { $(id).textContent = msg; const inp = $(id.replace("e-", "f-")); if (inp) inp.setAttribute("aria-invalid", msg ? "true" : "false"); };
+
+$("order-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  setErr("e-form", "");
+  const name = $("f-name").value.trim();
+  const phone = $("f-phone").value.replace(/[\s\-()]/g, "").replace(/^\+972/, "0");
+  const notes = $("f-notes").value.trim();
+  let bad = false;
+  if (name.length < 2) { setErr("e-name", "נא למלא שם מלא"); bad = true; } else setErr("e-name", "");
+  if (!/^0\d{8,9}$/.test(phone)) { setErr("e-phone", "נא למלא מספר טלפון תקין, למשל 050-1234567"); bad = true; } else setErr("e-phone", "");
+  if (!cart.length) { setErr("e-form", "ההזמנה ריקה. הוסיפו לפחות פריט אחד."); bad = true; }
+  if (bad) { (document.querySelector('[aria-invalid="true"]') || $("e-form")).focus?.(); return; }
+
+  const btn = $("send");
+  btn.disabled = true; btn.textContent = "שולח…";
+  try {
+    await authReady;
+    if (!auth.currentUser) throw new Error("auth");
+    const t = totals();
+    await addDoc(collection(db, "eitan-orders"), {
+      name, phone, notes,
+      items: cart.map(l => {
+        const d = describe(l);
+        return { product: d.p.name, model: d.p.models.find(m => m.id === l.model).name,
+                 color: colorBy(l.color).name, size: l.size, qty: l.qty, price: d.p.price };
+      }),
+      count: t.n, total: t.s, status: "new", createdAt: serverTimestamp()
+    });
+    $("done-list").innerHTML = cart.map((l, i) => lineHTML(l, i, false)).join("") +
+      `<li class="line line-total"><strong>סה"כ</strong><span class="line-s">${shekel(t.s)}</span></li>`;
+    $("done-text").textContent = `${name}, קיבלנו את ההזמנה שלך.`;
+    cart = []; save(); renderCart();
+    $("order-form").reset();
+    $("order-body").hidden = true; $("done").hidden = false; $("done").focus(); updateBar();
+  } catch (err) {
+    console.error(err);
+    setErr("e-form", "השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.");
+  } finally {
+    btn.disabled = false; btn.textContent = "שליחת ההזמנה";
+  }
+});
+$("again").addEventListener("click", () => {
+  $("done").hidden = true; $("order-body").hidden = false;
+  document.getElementById("items").scrollIntoView();
+});
+</script>
+</body>
+</html>

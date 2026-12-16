@@ -1,0 +1,4 @@
+firestore.rules
+.firebase/
+.impeccable/review/
+.impeccable/mocks/

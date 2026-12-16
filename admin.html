@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ניהול הזמנות · קבוצת איתן</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  body.admin { background: var(--lily); }
+  .admin main { max-width: 72rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) var(--gap) 4rem; }
+  .admin h1 { font-size: clamp(2.75rem, 7vw, 4rem); color: var(--sea-deep); margin-bottom: 1.5rem; }
+  .admin h2 { font-size: 2.25rem; color: var(--sea); margin: 2.5rem 0 1rem; }
+  .gate { max-width: 24rem; }
+  .gate label { display: block; font-weight: 700; margin-bottom: .35rem; }
+  .gate input { width: 100%; font: 400 1.125rem var(--body); padding: .7rem .85rem; border: 2px solid var(--sea-deep); border-radius: 0; margin-bottom: 1rem; }
+  .gate .err { color: #8f1d12; }
+  .stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-bottom: .5rem; }
+  .stats div { display: grid; }
+  .stats strong { font: 700 3rem/1 var(--display); color: var(--sea-deep); font-variant-numeric: tabular-nums; }
+  .stats span { font-weight: 600; color: #3d4e5e; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 0; }
+  .btn-ghost { background: transparent; color: var(--sea-deep); border-color: var(--sea-deep); }
+  .btn-ghost:hover { background: var(--sand-hi); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 1rem; background: #fff; }
+  th, td { border: 1px solid rgba(13,35,56,.18); padding: .55rem .7rem; text-align: right; vertical-align: top; }
+  th { background: var(--sea-deep); color: var(--lily); font-weight: 700; white-space: nowrap; }
+  td.n, th.n { text-align: center; font-variant-numeric: tabular-nums; }
+  tr.sum td { font-weight: 700; background: var(--sand-hi); }
+  .items-cell div { white-space: nowrap; }
+  select { font: 600 1rem var(--body); padding: .35rem .5rem; border: 2px solid var(--sea-deep); border-radius: 0; background: #fff; }
+  .del { border: 0; background: none; color: #8f1d12; font: 700 1rem var(--body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 2.75rem; }
+  .muted { color: #3d4e5e; }
+  .st-paid { background: #e6f1e1; }
+  .st-delivered { background: #eceef1; }
+</style>
+</head>
+<body class="admin">
+<main>
+  <h1>ניהול הזמנות</h1>
+
+  <form class="gate" id="gate" hidden>
+    <label for="code">קוד ניהול</label>
+    <input id="code" type="password" autocomplete="current-password" required>
+    <p class="err" id="gate-err" role="alert"></p>
+    <button class="btn btn-primary" type="submit">כניסה</button>
+  </form>
+
+  <p id="loading" class="muted">טוען…</p>
+
+  <div id="panel" hidden>
+    <div class="stats">
+      <div><strong id="s-orders">0</strong><span>הזמנות</span></div>
+      <div><strong id="s-items">0</strong><span>פריטים</span></div>
+      <div><strong id="s-total">0 ₪</strong><span>סכום כולל</span></div>
+      <div><strong id="s-paid">0 ₪</strong><span>שולם</span></div>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-primary" type="button" id="csv-orders">ייצוא הזמנות ל-Excel</button>
+      <button class="btn btn-ghost" type="button" id="csv-summary">ייצוא סיכום לספק</button>
+    </div>
+
+    <h2>סיכום לספק</h2>
+    <p class="muted">כמה יחידות להזמין מכל דגם, צבע ומידה.</p>
+    <div class="scroll"><table id="summary"></table></div>
+
+    <h2>כל ההזמנות</h2>
+    <div class="scroll"><table id="orders"></table></div>
+  </div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, collection, query, orderBy, onSnapshot, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const SIZES = ["S", "M", "L", "XL", "XXL", "3XL"];
+const STATUS = { new: "חדשה", paid: "שולמה", delivered: "נמסרה" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const fmtDate = ts => ts?.toDate ? ts.toDate().toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" }) : "";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let orders = [];
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { await signInAnonymously(auth); return; }
+  const me = await getDoc(doc(db, "eitan-admins", user.uid)).catch(() => null);
+  $("loading").hidden = true;
+  if (me?.exists()) start(); else { $("gate").hidden = false; $("code").focus(); }
+});
+
+$("gate").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("gate-err").textContent = "";
+  try {
+    await setDoc(doc(db, "eitan-admins", auth.currentUser.uid), { code: $("code").value.trim() });
+    $("gate").hidden = true; start();
+  } catch { $("gate-err").textContent = "קוד שגוי"; }
+});
+
+function start() {
+  $("panel").hidden = false;
+  onSnapshot(query(collection(db, "eitan-orders"), orderBy("createdAt", "desc")), snap => {
+    orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    render();
+  }, err => { $("panel").innerHTML = `<p class="err">שגיאה בטעינה: ${esc(err.message)}</p>`; });
+}
+
+function summaryRows() {
+  const map = new Map();
+  for (const o of orders) for (const it of o.items || []) {
+    const k = `${it.product} ${it.model}|${it.color}`;
+    if (!map.has(k)) map.set(k, Object.fromEntries(SIZES.map(s => [s, 0])));
+    map.get(k)[it.size] = (map.get(k)[it.size] || 0) + it.qty;
+  }
+  return [...map.entries()].sort(([a], [b]) => a.localeCompare(b, "he"))
+    .map(([k, sizes]) => { const [item, color] = k.split("|"); return { item, color, sizes, total: SIZES.reduce((a, s) => a + sizes[s], 0) }; });
+}
+
+function render() {
+  const sum = (f, pred = () => true) => orders.filter(pred).reduce((a, o) => a + (o[f] || 0), 0);
+  $("s-orders").textContent = orders.length;
+  $("s-items").textContent = sum("count");
+  $("s-total").textContent = `${sum("total")} ₪`;
+  $("s-paid").textContent = `${sum("total", o => o.status !== "new")} ₪`;
+
+  const rows = summaryRows();
+  const colTotals = SIZES.map(s => rows.reduce((a, r) => a + r.sizes[s], 0));
+  $("summary").innerHTML = rows.length ? `
+    <thead><tr><th>פריט</th><th>צבע</th>${SIZES.map(s => `<th class="n">${s}</th>`).join("")}<th class="n">סה"כ</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td>${esc(r.item)}</td><td>${esc(r.color)}</td>${SIZES.map(s => `<td class="n">${r.sizes[s] || ""}</td>`).join("")}<td class="n"><strong>${r.total}</strong></td></tr>`).join("")}
+    <tr class="sum"><td colspan="2">סה"כ</td>${colTotals.map(n => `<td class="n">${n || ""}</td>`).join("")}<td class="n">${colTotals.reduce((a, b) => a + b, 0)}</td></tr></tbody>`
+    : `<tbody><tr><td class="muted">אין עדיין הזמנות.</td></tr></tbody>`;
+
+  $("orders").innerHTML = orders.length ? `
+    <thead><tr><th>תאריך</th><th>שם</th><th>טלפון</th><th>פריטים</th><th class="n">סכום</th><th>הערות</th><th>סטטוס</th><th></th></tr></thead>
+    <tbody>${orders.map(o => `<tr class="st-${esc(o.status)}">
+      <td>${fmtDate(o.createdAt)}</td>
+      <td>${esc(o.name)}</td>
+      <td dir="ltr" style="text-align:right"><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></td>
+      <td class="items-cell">${(o.items || []).map(it => `<div>${esc(it.product)} ${esc(it.model)} · ${esc(it.color)} · ${esc(it.size)} × ${it.qty}</div>`).join("")}</td>
+      <td class="n">${o.total} ₪</td>
+      <td>${esc(o.notes)}</td>
+      <td><select data-id="${o.id}" aria-label="סטטוס ההזמנה של ${esc(o.name)}">${Object.entries(STATUS).map(([v, t]) => `<option value="${v}"${o.status === v ? " selected" : ""}>${t}</option>`).join("")}</select></td>
+      <td><button class="del" type="button" data-id="${o.id}" data-name="${esc(o.name)}">מחיקה</button></td>
+    </tr>`).join("")}</tbody>`
+    : `<tbody><tr><td class="muted">אין עדיין הזמנות.</td></tr></tbody>`;
+}
+
+$("orders").addEventListener("change", e => {
+  const s = e.target.closest("select[data-id]");
+  if (s) updateDoc(doc(db, "eitan-orders", s.dataset.id), { status: s.value }).catch(err => alert("העדכון נכשל: " + err.message));
+});
+$("orders").addEventListener("click", e => {
+  const b = e.target.closest(".del"); if (!b) return;
+  if (confirm(`למחוק את ההזמנה של ${b.dataset.name}? אי אפשר לבטל.`))
+    deleteDoc(doc(db, "eitan-orders", b.dataset.id)).catch(err => alert("המחיקה נכשלה: " + err.message));
+});
+
+function download(name, rows) {
+  const csv = "﻿" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })), download: name });
+  a.click(); URL.revokeObjectURL(a.href);
+}
+$("csv-orders").addEventListener("click", () => {
+  const rows = [["תאריך", "שם", "טלפון", "פריט", "דגם", "צבע", "מידה", "כמות", "מחיר ליחידה", "סכום שורה", "סכום הזמנה", "סטטוס", "הערות"]];
+  for (const o of orders) for (const it of o.items || [])
+    rows.push([fmtDate(o.createdAt), o.name, o.phone, it.product, it.model, it.color, it.size, it.qty, it.price, it.qty * it.price, o.total, STATUS[o.status] || o.status, o.notes]);
+  download("eitan-orders.csv", rows);
+});
+$("csv-summary").addEventListener("click", () => {
+  const rows = [["פריט", "צבע", ...SIZES, "סה\"כ"]];
+  for (const r of summaryRows()) rows.push([r.item, r.color, ...SIZES.map(s => r.sizes[s]), r.total]);
+  download("eitan-summary.csv", rows);
+});
+</script>
+</body>
+</html>
