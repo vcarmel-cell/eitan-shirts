@@ -191,6 +191,9 @@ const PRODUCTS = [
     images: [
       { model: "regular", color: "black", src: "images/hoodie-black.jpg", view: "גב" },
       { model: "regular", color: "navy",  src: "images/hoodie-navy.jpg",  view: "גב" },
+      { model: "regular", color: "beige", src: "images/hoodie-beige.jpg", view: "גב" },
+      { model: "regular", color: "bordeaux", src: "images/hoodie-bordeaux.jpg", view: "גב" },
+      { model: "regular", color: "mocha", src: "images/hoodie-mocha.jpg", view: "גב" },
       { model: "zip",     color: "navy",  src: "images/zip-navy.jpg",     view: "חזית" },
       { model: "zip",     color: "gray",  src: "images/zip-gray.jpg",     view: "חזית" }
     ],
@@ -302,7 +305,7 @@ list.addEventListener("change", e => {
     const back = im && im.view === "חזית" ? " · ההדפס בגב" : "";
     cap.textContent = exact ? `בתמונה: ${im.view}, ${cName}${back}`
       : im ? `בתמונה: ${cName}. בדגם ${mName} ההדפס זהה.`
-      : `אין עדיין צילום ב${cName}. ההדפס זהה.`;
+      : `אין עדיין צילום בצבע ${cName}. ההדפס זהה.`;
   }
   if (e.target.name === `${p.id}-size`) $(`${p.id}-err`).textContent = "";
 });
