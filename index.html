@@ -193,7 +193,10 @@ const PRODUCTS = [
   {
     id: "tee", name: "חולצה קצרה", price: 39,
     desc: "בגב: \"תמיד לחזור הביתה · קיבוץ ניצנים\", בעיצוב בוגרי השנה.",
-    models: [{ id: "cotton", name: "כותנה" }, { id: "dryfit", name: "דרייפיט" }],
+    models: [
+      { id: "cotton", name: "כותנה", colors: [...BASE_COLORS, "beige"] },
+      { id: "dryfit", name: "דרייפיט", colors: [...BASE_COLORS, "beige"] }
+    ],
     images: [
       { model: "cotton", color: "white", src: "images/tee-white.jpg", view: "גב" }
     ],
