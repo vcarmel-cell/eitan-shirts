@@ -260,3 +260,9 @@ img { display: block; max-width: 100%; }
   @keyframes rise { from { transform: translateY(100%); } }
 }
 body.has-bar { padding-bottom: 4.5rem; }
+.pay-box { background: var(--lily); color: var(--ink); padding: 1.25rem 1.25rem 1.5rem; margin: 1.5rem 0; }
+.pay-box p { margin-bottom: 1rem; }
+.pay-box strong { font-size: 1.25em; font-variant-numeric: tabular-nums; }
+.btn-pay { background: var(--sea-deep); color: var(--lily); font-size: 1.25rem; min-height: 3.5rem; }
+.btn-pay:hover { background: var(--sea); }
+.order .btn-pay { color: var(--lily); text-decoration: none; }

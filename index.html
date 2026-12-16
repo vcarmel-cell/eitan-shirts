@@ -97,7 +97,7 @@
             <label for="f-notes">הערות <span>(לא חובה)</span></label>
             <textarea id="f-notes" name="notes" rows="3" maxlength="500"></textarea>
           </div>
-          <p class="pay-note">ההזמנה אינה כוללת תשלום. פרטי התשלום יישלחו בהמשך.</p>
+          <p class="pay-note">אחרי שליחת ההזמנה תועברו לתשלום ב-PayBox.</p>
           <p class="err form-err" id="e-form" role="alert"></p>
           <button class="btn btn-primary btn-send" type="submit" id="send">שליחת ההזמנה</button>
         </form>
@@ -107,7 +107,11 @@
         <h3>ההזמנה התקבלה, תודה!</h3>
         <p id="done-text"></p>
         <ul class="cart cart-done" id="done-list"></ul>
-        <p class="pay-note">פרטי התשלום יישלחו בהמשך.</p>
+        <div class="pay-box">
+          <p>נשאר רק לשלם <strong id="pay-sum"></strong> ב-PayBox. כדאי לכתוב בהערה בתשלום את השם שמילאתם בהזמנה.</p>
+          <a class="btn btn-pay" id="pay-link" href="#" target="_blank" rel="noopener">לתשלום ב-PayBox<span class="sr"> (נפתח בחלון חדש)</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+        </div>
         <button class="btn btn-light" type="button" id="again">הזמנה נוספת</button>
       </div>
     </div>
@@ -174,6 +178,7 @@ const PRODUCTS = [
   }
 ];
 const MAX_QTY = 20;
+const PAY_URL = "https://links.payboxapp.com/bIurSm9FU8b";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -361,6 +366,8 @@ $("order-form").addEventListener("submit", async e => {
     $("done-list").innerHTML = cart.map((l, i) => lineHTML(l, i, false)).join("") +
       `<li class="line line-total"><strong>סה"כ</strong><span class="line-s">${shekel(t.s)}</span></li>`;
     $("done-text").textContent = `${name}, קיבלנו את ההזמנה שלך.`;
+    $("pay-sum").textContent = shekel(t.s);
+    $("pay-link").href = PAY_URL;
     cart = []; save(); renderCart();
     $("order-form").reset();
     $("order-body").hidden = true; $("done").hidden = false; $("done").focus(); updateBar();
