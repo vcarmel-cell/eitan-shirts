@@ -16,7 +16,7 @@ Parents and families of Kibbutz/moshav Nitzanim's bar/bat-mitzvah year group ("�
 
 ## Product Purpose
 
-A one-page showcase of the shirts and hoodies designed by the graduating year group. Each product is shown with its image and details. Ordering happens on the page via a no-payment order form (products × model × color × size × qty, plus name/phone/notes), saved to Firestore; payment details are sent to families later (payment link pending). Proceeds join a donation the kids deliver themselves to the children's hospital at Tel HaShomer (Sheba). Success = families see the items, feel the story, and click through to buy.
+A one-page showcase of the shirts and hoodies designed by the graduating year group. Each product is shown with its image and details. Ordering happens on the page via a no-payment order form (products × model × color × size × qty, plus name/phone/notes), saved to Firestore; payment details are sent to families later (payment link pending). Proceeds join a donation the kids deliver themselves to the Safra Children's Hospital at Tel HaShomer (Sheba). Success = families see the items, feel the story, and click through to buy.
 
 ## Positioning
 
