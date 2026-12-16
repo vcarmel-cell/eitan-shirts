@@ -306,7 +306,7 @@ list.addEventListener("change", e => {
     const back = im && im.view === "חזית" ? " · ההדפס בגב" : "";
     cap.textContent = exact ? `בתמונה: ${im.view}, ${cName}${back}`
       : im ? `בתמונה: ${cName}. בדגם ${mName} ההדפס זהה.`
-      : `אין עדיין צילום בצבע ${cName}. ההדפס זהה.`;
+      : `צבע ${cName} קיים להזמנה. אין צילום הדמיה.`;
   }
   if (e.target.name === `${p.id}-size`) $(`${p.id}-err`).textContent = "";
 });
