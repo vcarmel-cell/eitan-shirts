@@ -202,10 +202,12 @@ img { display: block; max-width: 100%; }
   color: var(--ink); font: 700 1rem/1 var(--body); cursor: pointer;
   transition: background-color .18s ease-out, color .18s ease-out; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.chip i { width: 1rem; height: 1rem; border: 1px solid rgba(13,35,56,.45); flex: none; }
+.chip.swatch { background: var(--c); color: var(--t); }
+.chip.swatch:hover { background: var(--c); box-shadow: 0 0 0 2px var(--sand-hi), 0 0 0 4px rgb(10 52 86 / .45); }
+.chip.swatch:has(input:checked) { background: var(--c); color: var(--t); box-shadow: 0 0 0 2px var(--sand-hi), 0 0 0 5px var(--sea-deep); }
+.chip.swatch:has(input:checked) span::before { content: "✓"; margin-inline-end: .35rem; }
 .chip:hover { background: var(--sand); }
 .chip:has(input:checked) { background: var(--sea-deep); color: var(--lily); }
-.chip:has(input:checked) i { border-color: var(--lily); }
 .chip:has(input:focus-visible) { outline: 3px solid var(--sea); outline-offset: 3px; }
 .pick-size .chip { min-width: 3.25rem; }
 .chip[hidden] { display: none; }

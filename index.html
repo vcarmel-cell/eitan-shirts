@@ -225,9 +225,15 @@ const allColors = p => COLORS.filter(c => p.models.some(m => modelColors(p, m.id
 const shekel = n => `${n} ₪`;
 
 /* ---------- product cards ---------- */
+/* readable text color on a color chip */
+function inkOn(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map(c => c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
+  return .2126 * r + .7152 * g + .0722 * b > .22 ? "#0d2338" : "#fbfaf5";
+}
 function radios(group, legend, opts, checkedId, cls = "") {
   return `<fieldset class="pick ${cls}"><legend>${legend}</legend><div class="chips">${opts.map(o =>
-    `<label class="chip"${o.off ? " hidden" : ""}><input type="radio" name="${group}" value="${esc(o.id)}"${o.id === checkedId ? " checked" : ""}${o.off ? " disabled" : ""}>${o.hex ? `<i style="background:${o.hex}"></i>` : ""}<span>${esc(o.name)}</span></label>`
+    `<label class="chip${o.hex ? " swatch" : ""}"${o.hex ? ` style="--c:${o.hex};--t:${inkOn(o.hex)}"` : ""}${o.off ? " hidden" : ""}><input type="radio" name="${group}" value="${esc(o.id)}"${o.id === checkedId ? " checked" : ""}${o.off ? " disabled" : ""}><span>${esc(o.name)}</span></label>`
   ).join("")}</div></fieldset>`;
 }
 
