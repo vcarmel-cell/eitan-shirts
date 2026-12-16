@@ -131,6 +131,14 @@ img { display: block; max-width: 100%; }
 .story h2 { font-size: clamp(3rem, 8vw, 5.5rem); color: var(--sand-hi); }
 .story h2 span { display: block; color: var(--lily); }
 .story-text { max-width: 38rem; }
+.kids { margin: 0; max-width: 37.25rem; }
+.kids img { display: block; width: 100%; height: auto; border: .5rem solid var(--lily); box-shadow: 0 1.25rem 2.5rem -1rem rgb(5 25 45 / .55); }
+.kids figcaption { margin-top: .75rem; font-size: .95rem; color: rgb(251 250 245 / .82); }
+@media (min-width: 860px) {
+  .story-inner > h2 { grid-column: 1; grid-row: 1; }
+  .story-text { grid-column: 2; grid-row: 1 / span 2; }
+  .kids { grid-column: 1; grid-row: 2; }
+}
 .words { list-style: none; padding: 0; margin: 1.5rem 0 1.25rem; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .words li { font: 700 clamp(2.5rem, 7vw, 3.75rem)/1 var(--display); color: var(--sand-hi); }
 .here { font: 700 clamp(1.75rem, 4vw, 2.25rem)/1.1 var(--display); color: var(--lily); }
