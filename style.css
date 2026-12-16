@@ -283,6 +283,8 @@ body.has-bar { padding-bottom: 4.5rem; }
 .btn-pay { background: var(--sea-deep); color: var(--lily); font-size: 1.25rem; min-height: 3.5rem; }
 .btn-pay:hover { background: var(--sea); }
 .order .btn-pay { color: var(--lily); text-decoration: none; }
+.nw { white-space: nowrap; }
+.pay-links { display: flex; flex-wrap: wrap; gap: .75rem; }
 
 /* ---------- logo ---------- */
 .hero-top { position: relative; z-index: 2; width: 100%;

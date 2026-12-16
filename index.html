@@ -111,7 +111,7 @@
             <textarea id="f-notes" name="notes" rows="3" maxlength="500"></textarea>
           </div>
           <p class="pay-note">חלוקת ההזמנות תיעשה על ידי ילדי המצווה, החל מ-24.12.2026.</p>
-          <p class="pay-note">אחרי שליחת ההזמנה תועברו לתשלום ב-PayBox.</p>
+          <p class="pay-note">אחרי שליחת ההזמנה תועברו לתשלום <span class="nw">ב-PayBox</span> או <span class="nw">ב-Bit</span>.</p>
           <p class="err form-err" id="e-form" role="alert"></p>
           <button class="btn btn-primary btn-send" type="submit" id="send">שליחת ההזמנה</button>
         </form>
@@ -122,10 +122,14 @@
         <p id="done-text"></p>
         <ul class="cart cart-done" id="done-list"></ul>
         <div class="pay-box">
-          <p>נשאר רק לשלם <strong id="pay-sum"></strong> ב-PayBox. כדאי לכתוב בהערה בתשלום את השם שמילאתם בהזמנה.</p>
+          <p>נשאר רק לשלם <strong id="pay-sum"></strong> <span class="nw">ב-PayBox</span> או <span class="nw">ב-Bit</span>. כדאי לכתוב בהערה בתשלום את השם שמילאתם בהזמנה.</p>
           <p class="donate-note">ניתן להוסיף תרומה בכל סכום - ישירות לילדי בית החולים ספרא בתל השומר - בקישור בפייבוקס.</p>
-          <a class="btn btn-pay" id="pay-link" href="#" target="_blank" rel="noopener">לתשלום ב-PayBox<span class="sr"> (נפתח בחלון חדש)</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+          <div class="pay-links">
+            <a class="btn btn-pay" id="pay-link" href="#" target="_blank" rel="noopener">לתשלום ב-PayBox<span class="sr"> (נפתח בחלון חדש)</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+            <a class="btn btn-pay" id="bit-link" href="#" target="_blank" rel="noopener">לתשלום ב-Bit<span class="sr"> (נפתח בחלון חדש)</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+          </div>
         </div>
         <button class="btn btn-light" type="button" id="again">הזמנה נוספת</button>
       </div>
@@ -215,6 +219,7 @@ const PRODUCTS = [
 ];
 const MAX_QTY = 20;
 const PAY_URL = "https://links.payboxapp.com/bIurSm9FU8b";
+const BIT_URL = "https://www.bitpay.co.il/app/share-info?i=nnXljOhX&j=true";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -434,6 +439,7 @@ $("order-form").addEventListener("submit", async e => {
     $("done-text").textContent = `${name}, קיבלנו את ההזמנה שלך.`;
     $("pay-sum").textContent = shekel(t.s);
     $("pay-link").href = PAY_URL;
+    $("bit-link").href = BIT_URL;
     cart = []; save(); renderCart();
     $("order-form").reset();
     $("order-body").hidden = true; $("done").hidden = false; $("done").focus(); updateBar();
