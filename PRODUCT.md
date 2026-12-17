@@ -33,7 +33,7 @@ Not a shop: a community moment. The items are the kids' own designs, and the gro
 
 - Single static page, Hebrew RTL.
 - Product grid: image + name + details (price, sizes, colors, etc.) per item.
-- Products: hoodie 65 ₪ (regular / zip), short tee 39 ₪ (cotton / dri-fit); colors per model: regular hoodie black, navy, gray, beige, lilac, bordeaux, sky blue, mocha; zip hoodie black, navy, gray; cotton tee black, white, navy, gray, beige, lilac, sky blue, mocha; dri-fit tee the same minus mocha; sizes S–3XL, plus kids 6–18 on everything except the zip hoodie. Photos exist only for hoodie black/navy and tee white.
+- Products: hoodie 65 ₪ (regular / zip), short tee 39 ₪ (cotton / dri-fit); colors per model: regular hoodie black, navy, gray, beige, bordeaux, sky blue, mocha; zip hoodie black, navy, gray; cotton tee black, white, navy, gray, beige, lilac, sky blue, mocha; dri-fit tee the same minus mocha; sizes S–3XL, plus kids 6–18 on everything except the zip hoodie. Photos exist only for hoodie black/navy and tee white.
 - Collects name, phone, notes; no payment data.
 
 ## Brand Commitments
