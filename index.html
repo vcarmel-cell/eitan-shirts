@@ -175,11 +175,8 @@ const COLORS = [
   { id: "mocha", name: "מוקה",  hex: "#6b4b3a" },
   { id: "pink",  name: "לילך", hex: "#dcc8e0" },
   { id: "bordeaux", name: "בורדו", hex: "#6d1a2c" },
-  { id: "skyblue",  name: "תכלת",  hex: "#9fd0ea" },
-  { id: "olive", name: "ירוק זית", hex: "#636338" },
-  { id: "apple", name: "ירוק תפוח", hex: "#8cc63f" }
+  { id: "skyblue",  name: "תכלת",  hex: "#9fd0ea" }
 ];
-const EXTRA_COLORS = ["beige", "pink", "bordeaux", "skyblue", "olive", "apple"];
 const BASE_COLORS = ["black", "white", "navy", "gray"];
 const KID_SIZES = ["6", "8", "10", "12", "14", "16", "18"];
 const ADULT_SIZES = ["S", "M", "L", "XL", "XXL", "3XL"];
@@ -189,8 +186,8 @@ const PRODUCTS = [
     id: "hoodie", name: "קפוצ'ון", price: 65,
     desc: "בגב: \"תמיד לחזור הביתה · קיבוץ ניצנים\", בעיצוב בוגרי השנה.",
     models: [
-      { id: "regular", name: "רגיל", colors: [...BASE_COLORS, ...EXTRA_COLORS, "mocha"] },
-      { id: "zip", name: "עם רוכסן", kids: false }
+      { id: "regular", name: "רגיל", colors: ["black", "navy", "gray", "beige", "pink", "bordeaux", "skyblue", "mocha"] },
+      { id: "zip", name: "עם רוכסן", kids: false, colors: ["black", "navy", "gray"] }
     ],
     images: [
       { model: "regular", color: "black", src: "images/hoodie-black.jpg", view: "גב" },
@@ -208,8 +205,8 @@ const PRODUCTS = [
     id: "tee", name: "חולצה קצרה", price: 39,
     desc: "בגב: \"תמיד לחזור הביתה · קיבוץ ניצנים\", בעיצוב בוגרי השנה.",
     models: [
-      { id: "cotton", name: "כותנה", colors: [...BASE_COLORS, ...EXTRA_COLORS, "mocha"] },
-      { id: "dryfit", name: "דרייפיט", colors: [...BASE_COLORS, ...EXTRA_COLORS] }
+      { id: "cotton", name: "כותנה", colors: [...BASE_COLORS, "beige", "pink", "skyblue", "mocha"] },
+      { id: "dryfit", name: "דרייפיט", colors: [...BASE_COLORS, "beige", "pink", "skyblue"] }
     ],
     images: [
       { model: "cotton", color: "white", src: "images/tee-white.jpg", view: "גב" }
@@ -346,6 +343,9 @@ list.addEventListener("click", e => {
 /* ---------- cart ---------- */
 let cart = [];
 try { cart = JSON.parse(sessionStorage.getItem("eitan-cart") || "[]"); } catch { cart = []; }
+/* drop lines whose model/color/size is no longer offered */
+cart = cart.filter(l => { const p = PRODUCTS.find(x => x.id === l.product); const m = p && p.models.find(x => x.id === l.model);
+  return m && modelColors(p, l.model).includes(l.color) && (ADULT_SIZES.includes(l.size) || (KID_SIZES.includes(l.size) && m.kids !== false)); });
 const save = () => sessionStorage.setItem("eitan-cart", JSON.stringify(cart));
 const key = l => [l.product, l.model, l.color, l.size].join("|");
 
