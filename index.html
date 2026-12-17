@@ -24,7 +24,7 @@
 <header class="hero">
   <div class="sea">
     <svg class="swell" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none">
-      <path d="M0 34 C 120 22 240 46 360 34 S 600 22 720 34 960 46 1080 34 1200 30 V60 H0Z" fill="#165a8e"/>
+      <path d="M0 34 C 120 22 240 46 360 34 S 600 22 720 34 960 46 1080 34 1160 26 1200 30 V60 H0Z" fill="#165a8e"/>
     </svg>
     <div class="hero-top">
       <img class="hero-logo" src="images/logo.png" width="378" height="415" alt="הלוגו שעיצבו הילדים: תמיד לחזור הביתה, קיבוץ ניצנים">
@@ -163,68 +163,15 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
+import { COLORS, BASE_COLORS, KID_SIZES, ADULT_SIZES, SIZES, PRODUCTS, colorBy, modelColors, hasKids, allColors } from "./catalog.js";
 
-/* ===== עריכת המוצרים =====
-   images: צילומים לפי דגם+צבע. אם אין צילום מדויק, מוצג צילום באותו צבע (דגם אחר) או שהצילום הנוכחי נשאר. */
-const COLORS = [
-  { id: "black", name: "שחור",  hex: "#1b1b1d" },
-  { id: "white", name: "לבן",   hex: "#ffffff" },
-  { id: "navy",  name: "נייבי", hex: "#1f2c4a" },
-  { id: "gray",  name: "אפור",  hex: "#8d9096" },
-  { id: "beige", name: "בז׳",   hex: "#d8c3a0" },
-  { id: "mocha", name: "מוקה",  hex: "#6b4b3a" },
-  { id: "pink",  name: "לילך", hex: "#dcc8e0" },
-  { id: "bordeaux", name: "בורדו", hex: "#6d1a2c" },
-  { id: "skyblue",  name: "תכלת",  hex: "#9fd0ea" },
-  { id: "purple", name: "סגול", hex: "#5e3c8c" }
-];
-const BASE_COLORS = ["black", "white", "navy", "gray"];
-const KID_SIZES = ["6", "8", "10", "12", "14", "16", "18"];
-const ADULT_SIZES = ["S", "M", "L", "XL", "XXL", "3XL"];
-const SIZES = [...KID_SIZES, ...ADULT_SIZES];
-const PRODUCTS = [
-  {
-    id: "hoodie", name: "קפוצ'ון", price: 65,
-    desc: "בגב: \"תמיד לחזור הביתה · קיבוץ ניצנים\", בעיצוב בוגרי השנה.",
-    models: [
-      { id: "regular", name: "רגיל", colors: ["black", "navy", "gray", "beige", "bordeaux", "skyblue", "mocha", "purple"] },
-      { id: "zip", name: "עם רוכסן", kids: false, colors: ["black", "navy", "gray"] }
-    ],
-    images: [
-      { model: "regular", color: "black", src: "images/hoodie-black.jpg", view: "גב" },
-      { model: "regular", color: "navy",  src: "images/hoodie-navy.jpg",  view: "גב" },
-      { model: "regular", color: "beige", src: "images/hoodie-beige.jpg", view: "גב" },
-      { model: "regular", color: "bordeaux", src: "images/hoodie-bordeaux.jpg", view: "גב" },
-      { model: "regular", color: "mocha", src: "images/hoodie-mocha.jpg", view: "גב" },
-      { model: "regular", color: "purple", src: "images/hoodie-purple.jpg", view: "גב" },
-      { model: "zip",     color: "navy",  src: "images/zip-navy.jpg",     view: "חזית" },
-      { model: "zip",     color: "gray",  src: "images/zip-gray.jpg",     view: "חזית" }
-    ],
-    defaultColor: "black"
-  },
-  {
-    id: "tee", name: "חולצה קצרה", price: 39,
-    desc: "בגב: \"תמיד לחזור הביתה · קיבוץ ניצנים\", בעיצוב בוגרי השנה.",
-    models: [
-      { id: "cotton", name: "כותנה", colors: [...BASE_COLORS, "beige", "pink", "skyblue", "mocha"] },
-      { id: "dryfit", name: "דרייפיט", colors: [...BASE_COLORS, "beige", "pink", "skyblue"] }
-    ],
-    images: [
-      { model: "cotton", color: "white", src: "images/tee-white.jpg", view: "גב" }
-    ],
-    defaultColor: "white"
-  }
-];
+
 const MAX_QTY = 20;
 const PAY_URL = "https://links.payboxapp.com/bIurSm9FU8b";
 const BIT_URL = "https://www.bitpay.co.il/app/share-info?i=nnXljOhX&j=true";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
-const colorBy = id => COLORS.find(c => c.id === id);
-const modelColors = (p, modelId) => p.models.find(m => m.id === modelId).colors || BASE_COLORS;
-const hasKids = (p, modelId) => p.models.find(m => m.id === modelId).kids !== false;
-const allColors = p => COLORS.filter(c => p.models.some(m => modelColors(p, m.id).includes(c.id)));
 const shekel = n => `${n} ₪`;
 
 /* ---------- product cards ---------- */

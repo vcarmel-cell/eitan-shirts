@@ -35,6 +35,24 @@
   .muted { color: #3d4e5e; }
   .st-paid { background: #e6f1e1; }
   .st-delivered { background: #eceef1; }
+  .row-acts { display: flex; gap: 1rem; }
+  .edit-b { border: 0; background: none; color: var(--sea-deep); font: 700 1rem var(--body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 2.75rem; }
+  dialog.ed { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); border: 2px solid var(--sea-deep); border-radius: 0; padding: clamp(1.25rem, 3vw, 2rem); background: var(--lily); color: var(--ink); }
+  dialog.ed::backdrop { background: rgb(10 52 86 / .55); }
+  .ed h2 { margin-top: 0; }
+  .ed h3 { font: 700 1.25rem var(--body); margin: 1.5rem 0 .5rem; }
+  .ed-fields { display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .ed-fields { grid-template-columns: 1fr 1fr; } .ed-fields .wide { grid-column: 1 / -1; } }
+  .ed label { display: block; font-weight: 700; margin-bottom: .3rem; }
+  .ed input, .ed textarea { width: 100%; font: 400 1.0625rem var(--body); padding: .55rem .7rem; border: 2px solid var(--sea-deep); border-radius: 0; background: #fff; }
+  .ed table select, .ed table input { width: 100%; min-width: 4.5rem; }
+  .ed table input { padding: .35rem .5rem; }
+  .ed-rm { border: 0; background: none; color: #8f1d12; font: 700 1rem var(--body); cursor: pointer; text-decoration: underline; min-height: 2.5rem; }
+  .ed-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1rem; }
+  .ed-total { font-size: 1.25rem; margin: 0; }
+  .ed-acts { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+  .ed .err { color: #8f1d12; font-weight: 700; margin: .75rem 0 0; }
+  .ed .err:empty { display: none; }
 </style>
 </head>
 <body class="admin">
@@ -71,11 +89,34 @@
   </div>
 </main>
 
+<dialog class="ed" id="edit" aria-labelledby="edit-h">
+  <form id="edit-form" novalidate>
+    <h2 id="edit-h">עריכת הזמנה</h2>
+    <div class="ed-fields">
+      <div><label for="ed-name">שם מלא</label><input id="ed-name" maxlength="80" required></div>
+      <div><label for="ed-phone">טלפון</label><input id="ed-phone" type="tel" inputmode="tel" dir="ltr" required></div>
+      <div class="wide"><label for="ed-notes">הערות</label><textarea id="ed-notes" rows="2" maxlength="500"></textarea></div>
+    </div>
+    <h3>פריטים</h3>
+    <div class="scroll"><table id="ed-items"></table></div>
+    <div class="ed-foot">
+      <button class="btn btn-ghost" type="button" id="ed-add">הוספת פריט</button>
+      <p class="ed-total">סה"כ: <strong id="ed-total"></strong></p>
+    </div>
+    <p class="err" id="ed-err" role="alert"></p>
+    <div class="ed-acts">
+      <button class="btn btn-primary" type="submit" id="ed-save">שמירת השינויים</button>
+      <button class="btn btn-ghost" type="button" id="ed-cancel">ביטול</button>
+    </div>
+  </form>
+</dialog>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, collection, query, orderBy, onSnapshot, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, collection, query, orderBy, onSnapshot, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
+import { PRODUCTS, KID_SIZES, ADULT_SIZES, colorBy, modelColors, hasKids } from "./catalog.js";
 
 const SIZES = ["6", "8", "10", "12", "14", "16", "18", "S", "M", "L", "XL", "XXL", "3XL"];
 /* only sizes that were actually ordered get a column */
@@ -144,14 +185,14 @@ function render() {
   $("orders").innerHTML = orders.length ? `
     <thead><tr><th>תאריך</th><th>שם</th><th>טלפון</th><th>פריטים</th><th class="n">סכום</th><th>הערות</th><th>סטטוס</th><th></th></tr></thead>
     <tbody>${orders.map(o => `<tr class="st-${esc(o.status)}">
-      <td>${fmtDate(o.createdAt)}</td>
+      <td>${fmtDate(o.createdAt)}${o.updatedAt ? `<div class="muted">נערכה ${fmtDate(o.updatedAt)}</div>` : ""}</td>
       <td>${esc(o.name)}</td>
       <td dir="ltr" style="text-align:right"><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></td>
       <td class="items-cell">${(o.items || []).map(it => `<div>${esc(it.product)} ${esc(it.model)} · ${esc(it.color)} · ${esc(it.size)} × ${it.qty}</div>`).join("")}</td>
       <td class="n">${o.total} ₪</td>
       <td>${esc(o.notes)}</td>
       <td><select data-id="${o.id}" aria-label="סטטוס ההזמנה של ${esc(o.name)}">${Object.entries(STATUS).map(([v, t]) => `<option value="${v}"${o.status === v ? " selected" : ""}>${t}</option>`).join("")}</select></td>
-      <td><button class="del" type="button" data-id="${o.id}" data-name="${esc(o.name)}">מחיקה</button></td>
+      <td><div class="row-acts"><button class="edit-b" type="button" data-id="${o.id}">עריכה</button><button class="del" type="button" data-id="${o.id}" data-name="${esc(o.name)}">מחיקה</button></div></td>
     </tr>`).join("")}</tbody>`
     : `<tbody><tr><td class="muted">אין עדיין הזמנות.</td></tr></tbody>`;
 }
@@ -161,9 +202,104 @@ $("orders").addEventListener("change", e => {
   if (s) updateDoc(doc(db, "eitan-orders", s.dataset.id), { status: s.value }).catch(err => alert("העדכון נכשל: " + err.message));
 });
 $("orders").addEventListener("click", e => {
+  const eb = e.target.closest(".edit-b"); if (eb) { openEdit(eb.dataset.id); return; }
   const b = e.target.closest(".del"); if (!b) return;
   if (confirm(`למחוק את ההזמנה של ${b.dataset.name}? אי אפשר לבטל.`))
     deleteDoc(doc(db, "eitan-orders", b.dataset.id)).catch(err => alert("המחיקה נכשלה: " + err.message));
+});
+
+/* ---------- edit an order ----------
+   Items are stored by display name (product, model, color), so the editor maps them back to the catalog.
+   A stored value that is no longer in the catalog stays selectable, so editing one line never forces a change in another. */
+const MODELS = PRODUCTS.flatMap(p => p.models.map(m => ({ key: `${p.id}|${m.id}`, p, m, label: `${p.name} ${m.name}` })));
+const modelOf = it => MODELS.find(x => x.p.name === it.product && x.m.name === it.model);
+const MAX_QTY = 20;
+let edId = null, ed = [];
+
+function opts(values, selected) {
+  const list = values.includes(selected) || selected == null ? values : [selected, ...values];
+  return list.map(v => `<option value="${esc(v)}"${v === selected ? " selected" : ""}>${esc(v)}</option>`).join("");
+}
+function edRow(it, i) {
+  const mo = modelOf(it);
+  const modelOpts = (mo ? "" : `<option value="" selected>${esc(it.product)} ${esc(it.model)}</option>`)
+    + MODELS.map(x => `<option value="${x.key}"${mo && x.key === mo.key ? " selected" : ""}>${esc(x.label)}</option>`).join("");
+  const colors = mo ? modelColors(mo.p, mo.m.id).map(id => colorBy(id).name) : [];
+  const sizes = mo ? [...(hasKids(mo.p, mo.m.id) ? KID_SIZES : []), ...ADULT_SIZES] : [...KID_SIZES, ...ADULT_SIZES];
+  return `<tr data-i="${i}">
+    <td><select data-f="model" aria-label="פריט ודגם, שורה ${i + 1}">${modelOpts}</select></td>
+    <td><select data-f="color" aria-label="צבע, שורה ${i + 1}">${opts(colors, it.color)}</select></td>
+    <td><select data-f="size" aria-label="מידה, שורה ${i + 1}">${opts(sizes, it.size)}</select></td>
+    <td><input data-f="qty" type="number" min="1" max="${MAX_QTY}" step="1" value="${it.qty}" aria-label="כמות, שורה ${i + 1}"></td>
+    <td class="n">${it.price} ₪</td>
+    <td class="n">${it.price * it.qty} ₪</td>
+    <td><button class="ed-rm" type="button" aria-label="הסרת שורה ${i + 1}">הסרה</button></td>
+  </tr>`;
+}
+function edRender() {
+  $("ed-items").innerHTML = `<thead><tr><th>פריט</th><th>צבע</th><th>מידה</th><th>כמות</th><th class="n">מחיר</th><th class="n">סכום</th><th></th></tr></thead>
+    <tbody>${ed.length ? ed.map(edRow).join("") : `<tr><td colspan="7" class="muted">אין פריטים. הוסיפו פריט, או מחקו את ההזמנה מהטבלה.</td></tr>`}</tbody>`;
+  $("ed-total").textContent = `${ed.reduce((a, it) => a + it.price * it.qty, 0)} ₪`;
+}
+function openEdit(id) {
+  const o = orders.find(x => x.id === id); if (!o) return;
+  edId = id;
+  ed = (o.items || []).map(it => ({ ...it }));
+  $("ed-name").value = o.name || "";
+  $("ed-phone").value = o.phone || "";
+  $("ed-notes").value = o.notes || "";
+  $("ed-err").textContent = "";
+  $("edit-h").textContent = `עריכת הזמנה: ${o.name}`;
+  edRender();
+  $("edit").showModal();
+}
+$("ed-items").addEventListener("change", e => {
+  const tr = e.target.closest("tr[data-i]"); if (!tr) return;
+  const it = ed[+tr.dataset.i], f = e.target.dataset.f;
+  if (f === "model") {
+    const mo = MODELS.find(x => x.key === e.target.value); if (!mo) return;
+    it.product = mo.p.name; it.model = mo.m.name; it.price = mo.p.price;
+    const colors = modelColors(mo.p, mo.m.id).map(c => colorBy(c).name);
+    if (!colors.includes(it.color)) it.color = colors[0];
+    const sizes = [...(hasKids(mo.p, mo.m.id) ? KID_SIZES : []), ...ADULT_SIZES];
+    if (!sizes.includes(it.size)) it.size = "M";
+  } else if (f === "qty") {
+    it.qty = Math.min(MAX_QTY, Math.max(1, Math.round(+e.target.value) || 1));
+  } else it[f] = e.target.value;
+  edRender();
+});
+$("ed-items").addEventListener("click", e => {
+  const b = e.target.closest(".ed-rm"); if (!b) return;
+  ed.splice(+b.closest("tr").dataset.i, 1); edRender();
+});
+$("ed-add").addEventListener("click", () => {
+  const p = PRODUCTS[0], m = p.models[0];
+  ed.push({ product: p.name, model: m.name, color: colorBy(modelColors(p, m.id)[0]).name, size: "M", qty: 1, price: p.price });
+  edRender();
+  $("ed-items").querySelector("tbody tr:last-child select")?.focus();
+});
+$("ed-cancel").addEventListener("click", () => $("edit").close());
+$("edit-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("ed-name").value.trim();
+  const phone = $("ed-phone").value.replace(/[\s\-()]/g, "").replace(/^\+972/, "0");
+  const notes = $("ed-notes").value.trim();
+  const err = msg => { $("ed-err").textContent = msg; };
+  if (name.length < 2) return err("נא למלא שם מלא");
+  if (!/^0\d{8,9}$/.test(phone)) return err("מספר הטלפון לא תקין");
+  if (!ed.length) return err("בהזמנה חייב להיות לפחות פריט אחד");
+  const items = ed.map(({ product, model, color, size, qty, price }) => ({ product, model, color, size, qty, price }));
+  $("ed-save").disabled = true;
+  try {
+    await updateDoc(doc(db, "eitan-orders", edId), {
+      name, phone, notes, items,
+      count: items.reduce((a, it) => a + it.qty, 0),
+      total: items.reduce((a, it) => a + it.qty * it.price, 0),
+      updatedAt: serverTimestamp()
+    });
+    $("edit").close();
+  } catch (x) { err("השמירה נכשלה: " + x.message); }
+  finally { $("ed-save").disabled = false; }
 });
 
 function download(name, rows) {
