@@ -175,7 +175,8 @@ const COLORS = [
   { id: "mocha", name: "מוקה",  hex: "#6b4b3a" },
   { id: "pink",  name: "לילך", hex: "#dcc8e0" },
   { id: "bordeaux", name: "בורדו", hex: "#6d1a2c" },
-  { id: "skyblue",  name: "תכלת",  hex: "#9fd0ea" }
+  { id: "skyblue",  name: "תכלת",  hex: "#9fd0ea" },
+  { id: "purple", name: "סגול", hex: "#5e3c8c" }
 ];
 const BASE_COLORS = ["black", "white", "navy", "gray"];
 const KID_SIZES = ["6", "8", "10", "12", "14", "16", "18"];
@@ -186,7 +187,7 @@ const PRODUCTS = [
     id: "hoodie", name: "קפוצ'ון", price: 65,
     desc: "בגב: \"תמיד לחזור הביתה · קיבוץ ניצנים\", בעיצוב בוגרי השנה.",
     models: [
-      { id: "regular", name: "רגיל", colors: ["black", "navy", "gray", "beige", "bordeaux", "skyblue", "mocha"] },
+      { id: "regular", name: "רגיל", colors: ["black", "navy", "gray", "beige", "bordeaux", "skyblue", "mocha", "purple"] },
       { id: "zip", name: "עם רוכסן", kids: false, colors: ["black", "navy", "gray"] }
     ],
     images: [
@@ -195,6 +196,7 @@ const PRODUCTS = [
       { model: "regular", color: "beige", src: "images/hoodie-beige.jpg", view: "גב" },
       { model: "regular", color: "bordeaux", src: "images/hoodie-bordeaux.jpg", view: "גב" },
       { model: "regular", color: "mocha", src: "images/hoodie-mocha.jpg", view: "גב" },
+      { model: "regular", color: "purple", src: "images/hoodie-purple.jpg", view: "גב" },
       { model: "zip",     color: "navy",  src: "images/zip-navy.jpg",     view: "חזית" },
       { model: "zip",     color: "gray",  src: "images/zip-gray.jpg",     view: "חזית" }
     ],
