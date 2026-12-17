@@ -8,7 +8,6 @@ export const COLORS = [
   { id: "gray",  name: "אפור",  hex: "#8d9096" },
   { id: "beige", name: "בז׳",   hex: "#d8c3a0" },
   { id: "mocha", name: "מוקה",  hex: "#6b4b3a" },
-  { id: "pink",  name: "לילך", hex: "#dcc8e0" },
   { id: "bordeaux", name: "בורדו", hex: "#6d1a2c" },
   { id: "skyblue",  name: "תכלת",  hex: "#9fd0ea" },
   { id: "purple", name: "סגול", hex: "#5e3c8c" }
@@ -41,8 +40,8 @@ export const PRODUCTS = [
     id: "tee", name: "חולצה קצרה", price: 39,
     desc: "בגב: \"תמיד לחזור הביתה · קיבוץ ניצנים\", בעיצוב בוגרי השנה.",
     models: [
-      { id: "cotton", name: "כותנה", colors: [...BASE_COLORS, "beige", "pink", "skyblue", "mocha"] },
-      { id: "dryfit", name: "דרייפיט", colors: [...BASE_COLORS, "beige", "pink", "skyblue"] }
+      { id: "cotton", name: "כותנה", colors: [...BASE_COLORS, "beige", "skyblue", "mocha"] },
+      { id: "dryfit", name: "דרייפיט", colors: [...BASE_COLORS, "beige", "skyblue"] }
     ],
     images: [
       { model: "cotton", color: "white", src: "images/tee-white.jpg", view: "גב" }
